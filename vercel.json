@@ -1,4 +1,6 @@
 {
+  "buildCommand": "",
+  "outputDirectory": "current",
   "headers": [
     {
       "source": "/img/(.*)",

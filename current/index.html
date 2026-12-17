@@ -401,10 +401,13 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0}
   .head .h2 .w{display:inline-block;padding:.08em .14em .2em;margin:-.08em -.14em -.2em}
   .head.in .h2 .w{animation:ink .9s cubic-bezier(.45,.05,.35,1) calc(.3s + var(--k)*.17s) both}
 
-  /* COUPLE: the portrait opens through a growing arch, a gold ring draws round it, then the dashed ring arrives */
+  /* COUPLE: the ivory disc grows in, the couple rises into it, a gold ring draws round it, then the dashed ring arrives.
+     img uses individual translate/scale so it never fights the JS parallax on transform */
   .portrait.rv,.portrait.rv.in{opacity:1;animation:none}
-  .portrait.rv{clip-path:inset(64% 34% -12% 34% round 50% 50% 0 0 / 22% 22% 0 0)}
-  .portrait.in{clip-path:inset(-30% -30% -12% -30% round 50% 50% 0 0 / 22% 22% 0 0);transition:clip-path 1.9s cubic-bezier(.65,0,.2,1) var(--dl,0s)}
+  .portrait .disc{opacity:0;transform:scale(.55)}
+  .portrait.in .disc{opacity:1;transform:none;transition:opacity .8s ease var(--dl,0s),transform 1.4s cubic-bezier(.2,.9,.25,1) var(--dl,0s)}
+  .portrait img{opacity:0;translate:0 48px;scale:.94}
+  .portrait.in img{opacity:1;translate:none;scale:none;transition:opacity 1.1s ease calc(var(--dl,0s) + .35s),translate 1.6s var(--ease) calc(var(--dl,0s) + .35s),scale 1.6s var(--ease) calc(var(--dl,0s) + .35s),transform .2s linear}
   .ring circle{stroke-dasharray:312;stroke-dashoffset:312}
   .portrait.in .ring circle{stroke-dashoffset:0;transition:stroke-dashoffset 2.4s cubic-bezier(.6,0,.2,1) .7s}
   .portrait .disc::after{opacity:0}
@@ -648,10 +651,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)song.pause(
 
 /* scroll reveals */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.rv:not(.portrait),.sw,#vimg').forEach(el=>io.observe(el));
-// the portrait starts clipped to a small arch, and Chrome counts only the unclipped part as visible, so trigger it by position instead
-const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{rootMargin:'0px 0px -25% 0px'});
-io2.observe(document.querySelector('.portrait'));
+document.querySelectorAll('.rv,.sw,#vimg').forEach(el=>io.observe(el));
 
 /* timeline fill, couple parallax, floating RSVP */
 const events=$('events'),fill=$('fill'),couple=$('couple'),fl=$('float'),rs=$('rsvp'),bead=document.createElement('i');

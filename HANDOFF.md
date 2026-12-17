@@ -41,7 +41,7 @@ Smoke test: send one RSVP from the live site. A row should appear in the `RSVPs`
 | Favicons | `current/favicon-32.png`, `current/apple-touch-icon.png` | Built from the seal |
 | Calendar | "Add to calendar" (Google) and "Download .ics" buttons | Both are built from `date`, `endsAt`, the couple's first names and the venue address in the config |
 | Music | `current/audio/song.mp3` (you add it) | Off by default. The toggle appears top right after the seal tap, and only if the file exists. It pauses when the tab is hidden |
-| Caching | `current/vercel.json` | `/img/*` is cached for a year as `immutable`. If you replace an image, give it a new file name |
+| Caching | `vercel.json` (repo root) | `/img/*` is cached for a year as `immutable`. If you replace an image, give it a new file name |
 
 To rebuild `og.jpg` and the favicons after changing the art: `python3 scripts/make-share-images.py`.
 
@@ -57,7 +57,8 @@ Don't change the visual design or any animation.
 
 ## Deploy
 
-- In Vercel, import the repo and set **Root Directory** to `current`. Framework preset: **Other**. No build command.
+- Vercel project `wedding-invitation-site` is connected to GitHub `AdamFilk/wedding-invitation-site`. Every push to `main` deploys to production; other branches get preview URLs. Don't deploy by hand with the CLI.
+- Settings live in the root `vercel.json` (`outputDirectory: current`, no build). In the dashboard keep Root Directory `.` and preset **Other**.
 - Before launch, replace `https://example.com` in the `<head>` tags of `current/index.html` with the real domain (`og:url`, `og:image`, `twitter:image`). Check the tags with Facebook's Sharing Debugger. WhatsApp caches previews per link, so after a change test with a fresh URL (for example add `?v=2`).
 - Domain (bought at GoDaddy): add it in Vercel, then in GoDaddy DNS set:
   - an `A` record for `@` → `76.76.21.21`

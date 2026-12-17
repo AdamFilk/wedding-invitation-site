@@ -11,12 +11,11 @@ Guest → shared link → static site (Vercel) → POST → Apps Script → Goog
 ## Repo layout
 
 ```
-current/            The site. Deploy this folder as a static project.
+current/            The site, served as-is (root vercel.json sets outputDirectory: current).
   index.html        All markup, CSS and JS in one file
   config.js         Every couple-specific detail (names, dates, venue, events…). Edit here, not in index.html
   og.jpg, favicon-32.png, apple-touch-icon.png  Built by scripts/make-share-images.py
   audio/song.mp3    Optional background music (not in the repo until the couple picks a song)
-  vercel.json       Cache headers for /img/*
   img/              Processed WebP assets (transparent where needed)
 apps-script/
   Code.gs           RSVP backend. Pasted into the Sheet's Apps Script editor, not deployed from here
@@ -25,6 +24,7 @@ scripts/
   process-round2.py Same cutout with numpy + Pillow only: `python3 scripts/process-round2.py <folder>` for the round 2 art
   gemini-asset-brief.md  Prompts used to generate the art
   make-share-images.py   Builds og.jpg and the favicons from the gate art
+vercel.json         Serves current/, cache headers for /img/*. Vercel deploys on every push to main
 HANDOFF.md          Backend setup, launch checklist, deploy
 ```
 
@@ -76,7 +76,7 @@ Easing: `cubic-bezier(.2,.75,.2,1)`.
 3. **Petals:** canvas with 8 watercolor sprites (`img/petal-*.webp`). A burst uses gravity and drag, then a slow fall. Density and opacity are set in one `PETALS` object in `index.html`. About 7 ambient petals (up to 11 on wide screens) sway, with a fake 3D flip via `scaleX(cos)`.
 4. **Scroll reveals:** an IntersectionObserver adds `.in` to `.rv` elements. Default: wipe top-to-bottom while rising (`rise`). Headings: eyebrow letters draw together, the h2 writes in word by word (`ink`). Masks are dropped in the last keyframe so nothing stays composited. Delays via `.dl1`–`.dl3` (`--dl`).
 5. **Timeline:** the gold line's `scaleY` follows scroll progress with a glowing bead riding its tip; dots pop in; event text slides in from its side; icons drop in with two gold sparkles.
-6. **Couple:** the portrait opens through a growing arch-shaped `clip-path`, a gold ring draws round it, then the slowly rotating dashed ring fades in. Slight scroll parallax. (Its observer has no threshold: Chrome counts only the unclipped part as visible.)
+6. **Couple:** the ivory disc grows in, the couple rises into it (individual `translate`/`scale`, so the JS parallax on `transform` stays free), a gold ring draws round it, then the slowly rotating dashed ring fades in. No clip-path: a cropped window read as a bug.
 7. **Venue:** the image zooms from 1.12 to 1, then drifts slowly (24s) while warm evening light fades in. Dress-code swatches start stacked in the middle and fan out like fabric samples.
 8. **Floating RSVP pill:** appears after the hero and hides while the RSVP section is in view.
 9. **RSVP:** the card unfolds like a letter (rotateX from the top). Guest-count field hides when declining. Accepting shows the thank-you with a wax-seal stamp, ripple and petal burst.
