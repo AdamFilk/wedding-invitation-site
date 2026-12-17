@@ -59,7 +59,7 @@ Don't change the visual design or any animation.
 
 - Vercel project `wedding-invitation-site` is connected to GitHub `AdamFilk/wedding-invitation-site`. Every push to `main` deploys to production; other branches get preview URLs. Don't deploy by hand with the CLI.
 - Settings live in the root `vercel.json` (`outputDirectory: current`, no build). In the dashboard keep Root Directory `.` and preset **Other**.
-- Before launch, replace `https://example.com` in the `<head>` tags of `current/index.html` with the real domain (`og:url`, `og:image`, `twitter:image`). Check the tags with Facebook's Sharing Debugger. WhatsApp caches previews per link, so after a change test with a fresh URL (for example add `?v=2`).
+- The `<head>` share tags in `current/index.html` point at `https://johnandjo.vercel.app`. If the domain changes, update them (`og:url`, `og:image`, `twitter:image`). Check the tags with Facebook's Sharing Debugger. WhatsApp caches previews per link, so after a change test with a fresh URL (for example add `?v=2`).
 - Domain (bought at GoDaddy): add it in Vercel, then in GoDaddy DNS set:
   - an `A` record for `@` → `76.76.21.21`
   - a `CNAME` for `www` → `cname.vercel-dns.com`
